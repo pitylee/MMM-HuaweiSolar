@@ -1,0 +1,23 @@
+{
+  "TITLE": "Title",
+  "UPDATE": "Update",
+  "LOADING": "Loading",
+  "STATE": "Status",
+  "CHARGE": "Charge",
+  "BATTERY": "Battery",
+  "GRID": "Grid",
+  "CONSUMPTION_FROM_GRID": "Consuming",
+  "BACKFEED_TO_GRID": "Backfeeding", 
+  "BATTERY_BUSY": "Busy",
+  "BATTERY_RUN": "Ready",
+  "BATTERY_CHARGE": "Charging",
+  "BATTERY_DISCHARGE": "Discharging",
+  "BATTERY_STANDBY": "Standby",
+  "BATTERY_ERROR": "Error",
+  "BATTERY_PASSIVE": "Service",
+  "BATTERY_ISLANDING": "Islanding",
+  "BATTERY_UNKOWN": "Unknown",
+  "ERROR_NOT_CONNECTED": "No connection to ESS",
+  "MODBUS_READ_ERROR": "Read error",
+  "MODBUS_CONNECT_ERROR": "Connection error"
+}

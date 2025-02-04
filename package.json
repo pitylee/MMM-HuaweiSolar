@@ -1,0 +1,30 @@
+{
+  "name": "mmm-huawei-solar",
+  "version": "1.0.2",
+  "description": "MagicMirror module to show information about HuaweiSolar Energy Storage Systems",
+  "main": "MMM-HuaweiSolar.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pitylee/MMM-HuaweiSolar.git"
+  },
+  "keywords": [
+    "magicmirror",
+    "varta",
+    "energy",
+    "storage",
+    "system",
+    "modbus"
+  ],
+  "author": "Beh",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pitylee/MMM-HuaweiSolar/issues"
+  },
+  "homepage": "https://github.com/pitylee/MMM-HuaweiSolar#readme",
+  "dependencies": {
+    "modbus-serial": "^7.6.0-no-serial-port"
+  }
+}
