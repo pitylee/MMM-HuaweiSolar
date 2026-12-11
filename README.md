@@ -70,6 +70,8 @@ Please refer to [MMM-HuaweiSolar default configuration](MMM-HuaweiSolar.js) to p
 | `clientId`       | *Optional* The client ID of Modbus TCP client of this module. If you have multiple clients asking for data in your ESS, this number should be unique <br><br>**Type:** `int` (ID) <br>Default: `10`
 | `updateInterval` | *Optional* How often should the data be updated <br><br>**Type:** `int` (milliseconds) <br>Default: `3000` milliseconds (3 seconds)
 | `showBatteryDisplay` | *Optional* Turns showing a battery display on and off <br><br>**Type:** `boolean` (on/off) <br>Default: `true` on
+| `hidden` | *Optional* Hides the module without removing it from the config. Before 1.0.1 this switch was inverted: the module only drew itself with `hidden: true`. If you set that as a workaround, remove it. <br><br>**Type:** `boolean` (on/off) <br>Default: `false` off
+| `placeholder` | *Optional* Text shown in place of a reading the inverter did not return. A reading of 0 (0 W, 0 %) is shown as a value. <br><br>**Type:** `string` <br>Default: empty
 | `colors`         | *Optional* Turns colors on and off <br><br>**Type:** `boolean` (on/off) <br>Default: `true` on
 | `wattConversionOptions` | *Optional* Configures if and how Watts should ge converted to kW, mW, gW <br><br>**Type:** `object` <br>See configuration below
 | `wattConversionOptions`.`enabled` | *Optional* Turns the feature on/off <br><br>**Type:** `boolean` (on/off)<br>Default: `true` (on)

@@ -65,6 +65,7 @@ Module.register("MMM-HuaweiSolar", {
             config: this.config,
             loaded: this.loaded,
             scheduleTimer: this.scheduleTimer,
+            hasData: this.currentData !== null,
             currentData: {
                 ...this.currentData,
             },
@@ -72,7 +73,13 @@ Module.register("MMM-HuaweiSolar", {
 
             translate: this.translate.bind(this),
             getWattString: this.getWattString.bind(this),
+            hasValue: this.hasValue.bind(this),
         };
+    },
+
+    // A reading of 0 (0 W, 0 %) is a value; only a missing reading gets the placeholder
+    hasValue: function (value) {
+        return value !== undefined && value !== null && value !== '' && !Number.isNaN(value);
     },
 
     getWattString: function (value) {
@@ -88,29 +95,34 @@ Module.register("MMM-HuaweiSolar", {
         return `${value} W`;
     },
 
-    getLastUpdateTimestamp: function (timestamps) {
-        const timestampNow = Math.floor(Date.now() / 1000); // Current time in SECONDS
-        let smallestNegative = null;
-    
-        Object.keys(timestamps).forEach((key) => {
-            Object.values(timestamps[key]).forEach((timestamp) => {
+    // Age of the OLDEST reading on screen, so a value that stopped updating is not
+    // hidden behind a fresher neighbour. Null when everything was read this second.
+    getLastUpdateTimestamp: function (timestamps, now = Date.now()) {
+        const timestampNow = Math.floor(now / 1000); // Current time in SECONDS
+        let oldest = null;
+
+        Object.values(timestamps || {}).forEach((group) => {
+            Object.values(group || {}).forEach((timestamp) => {
                 if (typeof timestamp === "number" && !isNaN(timestamp)) {
-                    // Track smallest negative
-                    if (smallestNegative === null || timestamp > smallestNegative) {
-                        smallestNegative = timestamp - timestampNow;
+                    if (oldest === null || timestamp < oldest) {
+                        oldest = timestamp;
                     }
                 }
             });
         });
 
-        if (smallestNegative === null || smallestNegative === 0) {
+        if (oldest === null) {
             return null;
         }
-    
-        // Format smallest negative value as minutes + seconds
-        return Math.floor(Math.abs(smallestNegative)) > 60 ?
-                `${Math.floor(Math.abs(smallestNegative) / 60)}m ${Math.abs(smallestNegative) % 60}s ago` :
-                `${Math.floor(Math.abs(smallestNegative))}s ago`;
+
+        const age = Math.max(0, timestampNow - oldest);
+        if (age === 0) {
+            return null;
+        }
+
+        return age >= 60 ?
+                `${Math.floor(age / 60)}m ${age % 60}s ago` :
+                `${age}s ago`;
     },
 
     getStyles: function () {
@@ -139,11 +151,11 @@ Module.register("MMM-HuaweiSolar", {
         }
 
         if (notification === "MMM-HuaweiSolar_DATA") {
-            if (this.config.broadcastBatteryPower && payload?.battery?.batteryChargeDischargePower) {
+            if (this.config.broadcastBatteryPower && this.hasValue(payload?.battery?.batteryChargeDischargePower)) {
                 this.sendNotification("MMM-EnergyMonitor_ENERGY_STORAGE_POWER_UPDATE", payload.battery.batteryChargeDischargePower);
             }
 
-            if (this.config.broadcastGridPower && payload?.inverter?.activePower) {
+            if (this.config.broadcastGridPower && this.hasValue(payload?.inverter?.activePower)) {
                 this.sendNotification("MMM-EnergyMonitor_GRID_POWER_UPDATE", payload.inverter.activePower);
             }
 

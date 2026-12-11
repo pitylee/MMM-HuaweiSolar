@@ -1,10 +1,10 @@
 {
   "name": "mmm-huawei-solar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MagicMirror module to show information about HuaweiSolar Energy Storage Systems",
   "main": "MMM-HuaweiSolar.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -26,5 +26,8 @@
   "homepage": "https://github.com/pitylee/MMM-HuaweiSolar#readme",
   "dependencies": {
     "modbus-serial": "^8.0.5-no-serial-port"
+  },
+  "devDependencies": {
+    "nunjucks": "^3.2.4"
   }
 }

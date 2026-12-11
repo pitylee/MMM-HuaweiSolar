@@ -1,12 +1,12 @@
 
-{% if (config.hidden | default(false)) %}
+{% if not (config.hidden | default(false)) %}
     <div id="huawei-solar-wrapper" 
         style="width: {{ config.width }}; float: right;"
-        class="{% if currentData == null and not loaded %}small light dimmed{% elif error != null and not loaded %}small light dimmed{% endif %}"
+        class="{% if error != null or not hasData %}small light dimmed{% endif %}"
     >
         <div id="battery-container">
             {% if config.showBatteryDisplay %}
-                {% set batteryLevel = (currentData.battery.batterySoc | float) if currentData.battery and currentData.battery.batterySoc is defined else 0 %}
+                {% set batteryLevel = (currentData.battery.batterySoc | float) if hasValue(currentData.battery.batterySoc) else 0 %}
                 <div id="battery-wrapper">
                     <div class="battery-container">
                         <div class="battery-empty battery-image"></div>
@@ -17,10 +17,10 @@
         </div>
 
         <div id="table-container">
-            {% if currentData == null and not loaded %}
-                {{ translate("LOADING") }}{{ config.placeholder }}
-            {% elif error != null and not loaded %}
+            {% if error != null %}
                 {{ translate(error) }}{{ config.placeholder }}
+            {% elif not hasData %}
+                {{ translate("LOADING") }}{{ config.placeholder }}
             {% else %}
                 {% if (config.showData.table | default(true)) %}
                 <table>
@@ -40,7 +40,7 @@
                         <tr>
                             <td>{{ translate("BATTERY_CHARGE") }}: </td>
                             <td>
-                                {% if (currentData.battery.batterySoc | default(false)) %}
+                                {% if hasValue(currentData.battery.batterySoc) %}
                                     <span class="subinfo">
                                         <span class="icon">⚡ </span>
                                     </span>
@@ -56,7 +56,7 @@
                                 {{ translate("BATTERY_POWER") }}:
                             </td>
                             <td>
-                                {% if (currentData.battery.batteryChargeDischargePower | default(false)) %}
+                                {% if hasValue(currentData.battery.batteryChargeDischargePower) %}
                                     {% if currentData.battery.batteryChargeDischargePower | default(0) != 0 %}
                                         {% if currentData.battery.batteryChargeDischargePower | default(0) < 0 %}
                                             <span class="subinfo">
@@ -103,7 +103,7 @@
                             </td>
                             <td>
 
-                                {% if (currentData.inverter.activePower | default(false)) %}
+                                {% if hasValue(currentData.inverter.activePower) %}
                                     {{ getWattString(currentData.inverter.activePower | default(0)) }}
                                 {% else %}
                                     {{ config.placeholder }}
@@ -124,7 +124,7 @@
                                 {% endif %}
                             </td>
                             <td>
-                                {% if (currentData.powerMeter.activePower | default(false)) %}
+                                {% if hasValue(currentData.powerMeter.activePower) %}
                                     {% if currentData.powerMeter.activePower | default(0) < 0 %}
                                         <span class="subinfo">
                                             <span class="icon">⚡ </span>
@@ -141,12 +141,12 @@
                                 {% endif %}
                             </td>
                         </tr>
+                    {% endif %}
 
+                    {% if (lastUpdateTimestamp | default(false)) %}
                         <tr>
                             <td colspan="2">
-                                {% if (lastUpdateTimestamp | default(false)) %}
-                                    <small><i>{{ lastUpdateTimestamp }}</i></small>
-                                {% endif %}
+                                <small><i>{{ lastUpdateTimestamp }}</i></small>
                             </td>
                         </tr>
                     {% endif %}
